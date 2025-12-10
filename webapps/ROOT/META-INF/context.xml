@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!--
+        Tomcat 9 (DBCP2) Correct Settings:
+        maxTotal: Maximum number of active connections (was maxActive in Tomcat 7 / DBCP 1.x)
+        maxWaitMillis: Maximum wait time for a connection (was maxWait in Tomcat 7 / DBCP 1.x)
+    -->
+    <Resource name="jdbc/TestDB"
+              auth="Container"
+              type="javax.sql.DataSource"
+              username="user"
+              password="password"
+              driverClassName="org.postgresql.Driver"
+              url="jdbc:postgresql://db:5432/testdb"
+              maxTotal="100"
+              maxIdle="30"
+              maxWaitMillis="10000"
+              removeAbandonedOnBorrow="true"
+              removeAbandonedOnMaintenance="true"
+              removeAbandonedTimeout="300"
+              logAbandoned="false"
+              validationQuery="SELECT 1"
+              testOnBorrow="true"/>
+</Context>
